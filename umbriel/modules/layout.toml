@@ -46,6 +46,7 @@ bottom = 0
 default_extent_fraction = 0.5                   # Base width for new/companion columns, 0.1-1.0
 center_underfull_strip = true                   # Center a strip narrower than the viewport
 center_focused = "never"                        # "never", "always", or "on_overflow"
+scroll_step = 60                                # Logical pixels per layout-scroll action
 
 # [layout.dwindle] — preserve_split keeps each split direction fixed;
 # new_toward_cursor (false) places a new window on the half of the focused

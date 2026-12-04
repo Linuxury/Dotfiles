@@ -50,7 +50,6 @@ tap = true                                      # Tap-to-click
 # natural_scroll = false                        # Omit to preserve the libinput default
 # accel_profile = "flat"                        # Omit to preserve the libinput default
 sensitivity = 0.0                               # Pointer speed, -1.0 to 1.0
-scroll_wheel_step = 60                          # Logical pixels per layout-scroll action, 1-1000
 
 # [input.tablet] — map_to_output takes a connector or monitor name;
 # left_handed flips the tablet orientation.
