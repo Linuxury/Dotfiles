@@ -25,4 +25,4 @@ files = ["modules/general.toml", "modules/keybinds.toml", "modules/outputs.toml"
 # noctalia.toml is Noctalia's generated theme (colors.*, colors.border.*,
 # colors.overview.*), rewritten on every wallpaper change and gitignored.
 [include.optional]
-files = ["noctalia.toml"]
+files = ["noctalia-shaders.toml", "noctalia.toml"]
