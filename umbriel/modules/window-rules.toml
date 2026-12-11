@@ -91,6 +91,12 @@ default_workspace = "\uF11B"
 match.app_id = "^steam_app_.*$"
 default_workspace = "\U000F04D3"
 
+# Battle.net runs as a Steam non-Steam shortcut, so every window of its session
+# (the client and the games it starts) reports the shortcut's own app_id.
+[[window_rule]]
+match.app_id = "^steam_app_2932777086$"
+default_workspace = "\uEF94"
+
 # Minecraft (PrismLauncher). LWJGL/GLFW reports the window class as
 # "Minecraft* <version>" (literal asterisk) via Xwayland; the pattern matches
 # the "Minecraft*" prefix, so it covers every version (single-quoted TOML
