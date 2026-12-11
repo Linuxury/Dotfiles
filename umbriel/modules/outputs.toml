@@ -61,11 +61,11 @@ hdr = "auto"                                # off, on, auto, or fullscreen
 # sdr_white = 203                               # SDR reference white in cd/m2 during HDR
 # workspaces = 5                                # Omit for dynamic workspaces
 
-# workspaces takes a count, a list such as ["WEB", "CHAT", "MEDIA"] for named
-# static workspaces, or "dynamic" (the default). This output stays dynamic and
-# keeps at least min_workspaces, so a bar always shows them; the key belongs
-# to the LG output table above.
-min_workspaces = 4                            # Dynamic floor; rejected with a static inventory
+# workspaces takes a count, a list of names, or "dynamic" (the default). A
+# list fixes the order: Games first (the controller glyph is the bar label),
+# then 1-4, then 5-9 which only exist while in use. min_workspaces is rejected
+# with a list.
+workspaces = ["\uF11B", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
 
 # New scrolling columns on this output can use a different initial width. This
 # affects new columns only; existing columns keep their current size.
@@ -79,17 +79,42 @@ min_workspaces = 4                            # Dynamic floor; rejected with a s
 back_and_forth = false                          # Re-select active workspace to switch back
 empty_above = false                             # Keep one empty workspace above active range
 
-# [[workspace]] rules change layout for one workspace without creating it.
-# Select exactly one of index (1-64) or name (must exist in a static
-# inventory); output is optional. Any layout.* key from layout.toml can be
+# [[workspace]] rules change layout or persistence for one workspace. Select
+# exactly one of index (1-64, a position) or name; output is optional. Any layout.* key from layout.toml can be
 # set (mode, gap, extent_presets, struts, scrolling, dwindle, master,
 # stacking, tabs, client_maximize, new_exits_fullscreen).
 #
-# Workspace 3 (Steam's home, see window-rules.toml) uses the free-floating
+# Workspace "3" (Steam's home, see window-rules.toml) uses the free-floating
 # stacking layout.
 [[workspace]]
-index = 3
+name = "3"
 layout.mode = "stacking"
+
+# Games and 5-9 are created when something opens or switches there and are
+# removed once empty and left; 1-4 always stay.
+[[workspace]]
+name = "\uF11B"
+persistent = false
+
+[[workspace]]
+name = "5"
+persistent = false
+
+[[workspace]]
+name = "6"
+persistent = false
+
+[[workspace]]
+name = "7"
+persistent = false
+
+[[workspace]]
+name = "8"
+persistent = false
+
+[[workspace]]
+name = "9"
+persistent = false
 
 # Example: workspace 2 as dwindle (works with dynamic inventories and static
 # ones that contain workspace 2). Uncomment the complete block.

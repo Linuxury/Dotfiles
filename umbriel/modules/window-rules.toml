@@ -50,13 +50,13 @@ blur_optimized = false
 match.is_alone = true
 default_scrolling_extent = 0.75
 
-# Steam client -> workspace 3, games -> workspace 2 (same split as
-# dotfiles/hypr/modules/windowrules.lua). Steam runs under Xwayland and
+# Steam client -> workspace 3, games -> the Games workspace (controller glyph,
+# declared in outputs.toml). Steam runs under Xwayland and
 # reports app_id "steam"; Proton/Steam games report "steam_app_<appid>" via
 # Xwayland, or the "proton-game" XDG toplevel tag when native Wayland.
 [[window_rule]]
 match.app_id = "^steam$"
-default_workspace = 3
+default_workspace = "3"
 
 # Steam's windows all share app_id "steam", so they are told apart by title
 # and given fixed floating positions and pixel sizes (Umbriel does not
@@ -82,19 +82,19 @@ default_floating_size_px = { width = 285, height = 659 }
 
 [[window_rule]]
 match.app_id = "^steam_app_.*$"
-default_workspace = 2
+default_workspace = "\uF11B"
 
 [[window_rule]]
 match.xdg_tag = "^proton-game$"
-default_workspace = 2
+default_workspace = "\uF11B"
 
-# Minecraft (PrismLauncher) -> workspace 2, same as other games. LWJGL/GLFW
+# Minecraft (PrismLauncher) -> Games, same as other games. LWJGL/GLFW
 # reports the window class as "Minecraft* <version>" (literal asterisk) via
 # Xwayland; the pattern matches the "Minecraft*" prefix, so it covers every
 # version (single-quoted TOML literal, so the regex gets \* as-is).
 [[window_rule]]
 match.app_id = '^Minecraft\*.*$'
-default_workspace = 2
+default_workspace = "\uF11B"
 
 # Noctalia settings
 [[window_rule]]
@@ -142,7 +142,7 @@ default_pinned = true
 # [[window_rule]]
 # match.app_id = "^org[.]example[.]Chat$"
 # default_output = "LG Electronics LG ULTRAGEAR+ 410NTDVAJ338"
-# default_workspace = 2
+# default_workspace = "\uF11B"
 # default_focused = false
 
 # Open an application maximized while keeping its parented dialogs natural-sized.
