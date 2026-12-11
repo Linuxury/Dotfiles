@@ -62,10 +62,10 @@ hdr = "auto"                                # off, on, auto, or fullscreen
 # workspaces = 5                                # Omit for dynamic workspaces
 
 # workspaces takes a count, a list of names, or "dynamic" (the default). A
-# list fixes the order: Games first (the controller glyph is the bar label),
-# then 1-4, then 5-9 which only exist while in use. min_workspaces is rejected
-# with a list.
-workspaces = ["\uF11B", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+# list fixes the order: one workspace per game launcher first (its logo glyph
+# is the bar label), then 1-2, which always stay, then 3-9. Launcher workspaces
+# and 3-9 only exist while in use. min_workspaces is rejected with a list.
+workspaces = ["\U000F04D3", "\uEF94", "\U000F0373", "\U000F0BA1", "\U000F0B43", "\U000F0BDA", "\uEF99", "\U000F05B9", "\uF11B", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
 
 # New scrolling columns on this output can use a different initial width. This
 # affects new columns only; existing columns keep their current size.
@@ -84,16 +84,56 @@ empty_above = false                             # Keep one empty workspace above
 # set (mode, gap, extent_presets, struts, scrolling, dwindle, master,
 # stacking, tabs, client_maximize, new_exits_fullscreen).
 #
-# Workspace "3" (Steam's home, see window-rules.toml) uses the free-floating
+# Workspace "2" (Steam's home, see window-rules.toml) uses the free-floating
 # stacking layout.
 [[workspace]]
-name = "3"
+name = "2"
 layout.mode = "stacking"
 
-# Games and 5-9 are created when something opens or switches there and are
-# removed once empty and left; 1-4 always stay.
+# Launcher workspaces and 3-9 are created when something opens or switches
+# there and are removed once empty and left; 1 and 2 always stay.
+[[workspace]]
+name = "\U000F04D3"
+persistent = false
+
+[[workspace]]
+name = "\uEF94"
+persistent = false
+
+[[workspace]]
+name = "\U000F0373"
+persistent = false
+
+[[workspace]]
+name = "\U000F0BA1"
+persistent = false
+
+[[workspace]]
+name = "\U000F0B43"
+persistent = false
+
+[[workspace]]
+name = "\U000F0BDA"
+persistent = false
+
+[[workspace]]
+name = "\uEF99"
+persistent = false
+
+[[workspace]]
+name = "\U000F05B9"
+persistent = false
+
 [[workspace]]
 name = "\uF11B"
+persistent = false
+
+[[workspace]]
+name = "3"
+persistent = false
+
+[[workspace]]
+name = "4"
 persistent = false
 
 [[workspace]]

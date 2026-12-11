@@ -1,0 +1,7 @@
+#!/bin/sh
+# Mod+Grave: switch to whichever game workspace is open. They are the
+# transient workspaces with a non-numeric name (5-9 are transient but numeric).
+# Does nothing when no game workspace exists.
+ws=$(timeout 2 umbriel subscribe workspaces | head -n 1 |
+  jq -r 'first(.data[] | select(.persistent == false and (.name | test("^[0-9]+$") | not)) | .name) // empty')
+[ -n "$ws" ] && exec umbriel msg workspace-switch "$ws"

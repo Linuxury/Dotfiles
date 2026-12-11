@@ -1,0 +1,22 @@
+#!/bin/sh
+# Leave a game workspace for the one you came from once its last window closes.
+# Umbriel has no window-closed hook, so this follows the workspace event stream.
+# "seen" is the game workspace that has held a window: a workspace exists
+# empty for a moment before its first window arrives, which must not count.
+# ponytail: 1 s grace for a launcher window handing over to the game window,
+# raise it if a game's launcher closes slower than that.
+F='first(.data[] | select(.focused and .persistent == false and (.name | test("^[0-9]+$") | not)) | "\(.name) \(.window_count)") // empty'
+seen=
+umbriel subscribe workspaces | while IFS= read -r line; do
+  cur=$(printf '%s\n' "$line" | jq -r "$F")
+  case $cur in
+    '') seen= ;;
+    *' 0')
+      if [ "$seen" = "${cur% 0}" ]; then
+        sleep 1
+        now=$(timeout 2 umbriel subscribe workspaces | head -n 1 | jq -r "$F")
+        [ "$now" = "$cur" ] && { seen=; umbriel msg workspace-focus-last; }
+      fi ;;
+    *) seen=${cur% *} ;;
+  esac
+done

@@ -132,8 +132,8 @@ spawn_when_empty = "thunar"
 # "Mod+Alt+K" = "keyboard-layout-next"
 
 # Workspaces — Mod+1 through Mod+9 switch, Shift moves the focused window
-# there; Mod+Grave (the ~ key) jumps to the Games workspace, creating it if
-# empty; Page_Up/Page_Down step through the inventory.
+# there; Mod+Grave (the ~ key) jumps to the open game workspace;
+# Page_Up/Page_Down step through the inventory.
 "Mod+1" = "workspace-switch 1"
 "Mod+2" = "workspace-switch 2"
 "Mod+3" = "workspace-switch 3"
@@ -152,7 +152,7 @@ spawn_when_empty = "thunar"
 "Mod+Shift+7" = "window-move-to-workspace 7"
 "Mod+Shift+8" = "window-move-to-workspace 8"
 "Mod+Shift+9" = "window-move-to-workspace 9"
-"Mod+Grave" = "workspace-switch "
+"Mod+Grave" = "spawn /home/linuxury/.config/umbriel/scripts/game-workspace"
 "Mod+Page_Up" = "workspace-previous"
 "Mod+Page_Down" = "workspace-next"
 "Mod+Shift+Page_Up" = "window-move-to-workspace-previous"
