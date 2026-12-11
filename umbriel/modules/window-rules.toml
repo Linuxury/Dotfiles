@@ -99,6 +99,12 @@ default_workspace = "\U000F04D3"
 match.app_id = '^Minecraft\*.*$'
 default_workspace = "\U000F0373"
 
+# Hytale: the game window reports app_id "HytaleClient" (native Wayland). The
+# launcher (com.hypixel.HytaleLauncher) is left where it opens.
+[[window_rule]]
+match.app_id = "^HytaleClient$"
+default_workspace = "\U000F0787"
+
 # Noctalia settings
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
