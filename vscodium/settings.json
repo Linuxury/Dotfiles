@@ -1,4 +1,7 @@
 {
+  "workbench.editorAssociations": {
+    "*.md": "vscode.markdown.preview.editor"
+  },
   "chat.disableAIFeatures": true,
   "chat.editor.wordWrap": "on",
   "claudeCode.hideOnboarding": true,
