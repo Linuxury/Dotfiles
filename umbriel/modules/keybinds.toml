@@ -78,7 +78,7 @@ spawn_when_empty = "thunar"
 
 # Built-in focus chords, listed for reference and left commented. Known
 # issue: built-ins without a declaration here may not fire reliably
-# (~/.agents/memory/feedback_umbriel_builtin_keybinds_bug.md); uncomment one
+# (~/.agents/memory/reference_umbriel_builtin_keybinds_bug.md); uncomment one
 # to declare it. Mod+L is taken by the lock bind further down.
 # "Mod+F1" = "window-focus-next"
 # "Mod+H" = "window-focus-left"
