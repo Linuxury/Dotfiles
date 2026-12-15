@@ -1,5 +1,6 @@
 {
   "chat.disableAIFeatures": true,
+  "chat.fontFamily": "JetBrainsMono Nerd Font Propo",
   "chat.editor.wordWrap": "on",
   "claudeCode.newLook": true,
   "claudeCode.hideOnboarding": true,
